@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Simpin Plays the 48 — Carousel Builder</title>
+<style>
+  :root{
+    --navy:#0a1628;
+    --navy-2:#0f1f38;
+    --navy-3:#142a49;
+    --gold:#c9a227;
+    --gold-soft:#e3c766;
+    --paper:#f5efe0;
+    --muted:#b9b2a1;
+    --line:rgba(201,162,39,.28);
+    --line-soft:rgba(245,239,224,.12);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--navy);color:var(--paper);
+    font-family:var(--sans);line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  header{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+  .kicker{
+    margin:0 0 16px;color:var(--gold);font-size:.78rem;font-weight:700;
+    letter-spacing:.22em;text-transform:uppercase;
+  }
+  h1{
+    margin:0;font-family:var(--serif);font-weight:400;
+    font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.04;letter-spacing:-.01em;
+  }
+  h1 .gold{color:var(--gold)}
+  .tagline{
+    margin:20px 0 0;max-width:38em;font-size:1.08rem;color:var(--paper);
+  }
+  .tagline em{font-family:var(--serif);color:var(--gold-soft)}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;margin-top:26px;
+    padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+    font-size:.86rem;color:var(--paper);background:rgba(201,162,39,.07);
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    margin-top:34px;background:var(--line-soft);border:1px solid var(--line-soft);
+  }
+  .stat{background:var(--navy-2);padding:16px 14px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--gold);line-height:1}
+  .stat span{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  nav{
+    display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 4px;
+  }
+  nav a{
+    display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;
+    border:1px solid var(--line-soft);border-radius:999px;text-decoration:none;
+    font-size:.88rem;color:var(--muted);
+  }
+  nav a:active,nav a:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+  .sec-num{font-family:var(--serif);color:var(--gold);font-size:1rem}
+  h2{
+    margin:0;font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.12;
+  }
+  .lede{margin:10px 0 24px;max-width:42em;color:var(--muted);font-size:1rem}
+  .lede strong{color:var(--paper);font-weight:600}
+
+  /* Court -> Guest Box */
+  .map{border-top:1px solid var(--line)}
+  .map-row{
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+    padding:18px 2px;border-bottom:1px solid var(--line-soft);
+  }
+  .map-row .from{font-family:var(--serif);font-size:1.18rem;color:var(--muted);text-align:right}
+  .map-row .arrow{color:var(--gold);font-size:1.2rem}
+  .map-row .to{font-size:1.08rem;font-weight:600;color:var(--paper)}
+  .map-row .to small{display:block;font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+
+  /* Slides */
+  .slides{display:grid;grid-template-columns:1fr;gap:18px}
+  .slide-card{background:var(--navy-2);border:1px solid var(--line-soft);padding:16px}
+  .frame{
+    aspect-ratio:4/5;background:linear-gradient(180deg,var(--navy-3),var(--navy));
+    border:1px solid var(--line);position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:18px;margin-bottom:16px;
+  }
+  .frame::after{
+    content:"";position:absolute;inset:auto -30% -42% -30%;height:65%;
+    border-radius:50%;border:1px solid rgba(201,162,39,.35);
+  }
+  .frame .f-top{position:relative;z-index:1;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .frame .f-law{color:var(--gold);font-family:var(--serif);font-size:1.5rem;letter-spacing:.04em;text-transform:none}
+  .frame .f-mid{position:relative;z-index:1;text-align:center;font-family:var(--serif);font-size:1.35rem;line-height:1.3;color:var(--paper)}
+  .frame .f-mid .panda{font-size:2.6rem;display:block;margin-bottom:8px}
+  .frame .f-bot{position:relative;z-index:1;font-size:.92rem;color:var(--gold-soft)}
+  .frame .f-bot.serif{font-family:var(--serif);font-size:1.15rem}
+  .slide-card h3{margin:0 0 6px;font-size:1.05rem}
+  .slide-card h3 .n{color:var(--gold);font-family:var(--serif);font-weight:400;margin-right:8px}
+  .slide-card p{margin:0;color:var(--muted);font-size:.95rem}
+  .slide-card p strong{color:var(--paper);font-weight:600}
+
+  /* Poison laws */
+  .poison{
+    border:1px solid var(--line);background:rgba(201,162,39,.05);
+    padding:24px 20px;
+  }
+  .poison p{margin:0 0 14px;color:var(--paper)}
+  .poison p:last-child{margin-bottom:0}
+  .poison .muted{color:var(--muted)}
+  .poison-list{display:grid;gap:10px;margin:18px 0}
+  .poison-item{
+    display:flex;gap:14px;align-items:baseline;background:var(--navy-2);
+    border:1px solid var(--line-soft);padding:14px 16px;
+  }
+  .poison-item .no{font-family:var(--serif);color:var(--gold);font-size:1.25rem;white-space:nowrap}
+  .poison-item .name{font-family:var(--serif);font-size:1.08rem}
+  .poison-item .tag{margin-left:auto;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+  /* Run */
+  .run{background:var(--navy-2);border:1px solid var(--line-soft);padding:24px 20px}
+  .run-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+  .run-top .big{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--gold)}
+  .run-top .big small{font-size:1.2rem;color:var(--muted)}
+  .run-top .meta{color:var(--muted);font-size:.95rem}
+  .bar{height:10px;background:rgba(245,239,224,.1);border:1px solid var(--line-soft);margin:20px 0 10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--gold)}
+  .bar-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .run p{margin:16px 0 0;color:var(--muted)}
+  .run p strong{color:var(--paper)}
+
+  /* Queue */
+  .queue{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:8px}
+  .ep{
+    background:var(--navy-2);border:1px solid var(--line-soft);
+    padding:20px;display:flex;gap:18px;
+  }
+  .ep .ep-no{
+    font-family:var(--serif);color:var(--navy);background:var(--gold);
+    width:52px;height:52px;flex:none;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;line-height:1;
+  }
+  .ep .ep-no small{font-family:var(--sans);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+  .ep .ep-no b{font-size:1.35rem;font-weight:400}
+  .ep .law-no{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .ep h3{margin:4px 0 6px;font-family:var(--serif);font-weight:400;font-size:1.32rem;line-height:1.22}
+  .ep p{margin:0;color:var(--muted);font-size:.96rem}
+  .ep blockquote{
+    margin:12px 0 0;padding:10px 14px;border-left:2px solid var(--gold);
+    font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:1.02rem;
+  }
+
+  footer{
+    margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;
+    color:var(--muted);font-size:.9rem;
+  }
+  footer .f-title{font-family:var(--serif);color:var(--paper);font-size:1.05rem}
+
+  @media (min-width:640px){
+    .slides{grid-template-columns:repeat(2,1fr)}
+    .queue{grid-template-columns:repeat(2,1fr)}
+    .poison-list{grid-template-columns:repeat(3,1fr)}
+    .poison-item{flex-direction:column;gap:4px}
+    .poison-item .tag{margin-left:0}
+  }
+  @media (min-width:980px){
+    .slides{grid-template-columns:repeat(4,1fr)}
+    .queue{grid-template-columns:repeat(3,1fr)}
+    header{padding-top:72px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Carousel Builder · Prototype</p>
+    <h1>Simpin Plays <span class="gold">the 48</span></h1>
+    <p class="tagline">Robert Greene&rsquo;s <em>48 Laws of Power</em>, acted out by a panda in the guest box. Not a lecture — he lives the law, the room reacts, the end card names it.</p>
+    <span class="status"><span class="dot" aria-hidden="true"></span>Framework build · 0 of 48 posted · 48 to go</span>
+
+    <div class="stats" aria-label="Run at a glance">
+      <div class="stat"><b>48</b><span>Laws in the run</span></div>
+      <div class="stat"><b>4</b><span>Slides per episode</span></div>
+      <div class="stat"><b>12</b><span>Episodes queued first</span></div>
+    </div>
+
+    <nav aria-label="Sections">
+      <a href="#court">Court → Guest Box</a>
+      <a href="#episode">How an Episode Works</a>
+      <a href="#sidestep">The Poison-Law Sidestep</a>
+      <a href="#run">The Run</a>
+      <a href="#queue">First-12 Queue</a>
+    </nav>
+  </header>
+
+  <section id="court">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Court → Guest Box</h2></div>
+    <p class="lede">Greene wrote for the royal court. Simpin plays the same game where he actually lives — <strong>the live room</strong>. Every court role has a guest-box translation.</p>
+    <div class="map">
+      <div class="map-row">
+        <div class="from">Master</div><div class="arrow" aria-hidden="true">→</div>
+        <div class="to">Host<small>The one running the room</small></div>
+      </div>
+      <div class="map-row">
+        <div class="from">Enemy</div><div class="arrow" aria-hidden="true">→</div>
+        <div class="to">Troll<small>The one trying to bait him</small></div>
+      </div>
+      <div class="map-row">
+        <div class="from">Courtesan</div><div class="arrow" aria-hidden="true">→</div>
+        <div class="to">The woman he&rsquo;s simpin&rsquo; for<small>The reason he showed up at all</small></div>
+      </div>
+      <div class="map-row">
+        <div class="from">The court</div><div class="arrow" aria-hidden="true">→</div>
+        <div class="to">The live room<small>Chat, guest box, and everybody watching</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="episode">
+    <div class="sec-head"><span class="sec-num">02</span><h2>How an Episode Works</h2></div>
+    <p class="lede"><strong>One law per carousel, four slides</strong>, vertical 1080×1350 or 1080×1920. Strongest laws first; numbering stays true to Greene.</p>
+
+    <div class="slides">
+      <article class="slide-card">
+        <div class="frame" aria-hidden="true">
+          <div class="f-top f-law">Law #N</div>
+          <div class="f-mid"><span class="panda">🐼</span>Mid-scene</div>
+          <div class="f-bot">The hook, bottom of frame</div>
+        </div>
+        <h3><span class="n">1</span>Cover</h3>
+        <p>Simpin mid-scene, <strong>&ldquo;Law #N&rdquo; in gold at the top</strong>, hook at the bottom. The law name is <strong>never on the cover</strong>.</p>
+      </article>
+
+      <article class="slide-card">
+        <div class="frame" aria-hidden="true">
+          <div class="f-top">The room</div>
+          <div class="f-mid"><span class="panda">👀</span>Watching</div>
+          <div class="f-bot">The situation builds</div>
+        </div>
+        <h3><span class="n">2</span>The Setup</h3>
+        <p>The room situation, <strong>Simpin watching</strong>. Who&rsquo;s loud, who&rsquo;s baiting, who he&rsquo;s here for.</p>
+      </article>
+
+      <article class="slide-card">
+        <div class="frame" aria-hidden="true">
+          <div class="f-top">The move</div>
+          <div class="f-mid"><span class="panda">🌹</span>&ldquo;One line.&rdquo;</div>
+          <div class="f-bot">Chill. Ain&rsquo;t pressed.</div>
+        </div>
+        <h3><span class="n">3</span>The Move</h3>
+        <p>Simpin plays the law — <strong>one line of dialogue</strong>, chill, ain&rsquo;t pressed. The room reacts.</p>
+      </article>
+
+      <article class="slide-card">
+        <div class="frame" aria-hidden="true">
+          <div class="f-top">End card</div>
+          <div class="f-mid" style="font-family:var(--serif);color:var(--gold)">The Law, Named</div>
+          <div class="f-bot serif">Next law teased →</div>
+        </div>
+        <h3><span class="n">4</span>End Card</h3>
+        <p>Law name in <strong>gold serif</strong>, the court→guest-box translation, and a next-law tease. The law name appears <strong>only here</strong>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sidestep">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The Poison-Law Sidestep</h2></div>
+    <p class="lede">Defense framing, always. <strong>He plays clean, never cruel.</strong></p>
+    <div class="poison">
+      <p>Three laws Simpin does not play:</p>
+      <div class="poison-list">
+        <div class="poison-item"><span class="no">#7</span><span class="name">Take credit</span><span class="tag">Doesn&rsquo;t play it</span></div>
+        <div class="poison-item"><span class="no">#11</span><span class="name">Keep people dependent</span><span class="tag">Doesn&rsquo;t play it</span></div>
+        <div class="poison-item"><span class="no">#15</span><span class="name">Crush your enemy totally</span><span class="tag">Doesn&rsquo;t play it</span></div>
+      </div>
+      <p class="muted">When somebody runs one of these on Simpin, he sidesteps it clean instead of doing it back.</p>
+      <p><strong>He knows the game; he won&rsquo;t play dirty.</strong></p>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="sec-head"><span class="sec-num">04</span><h2>The Run</h2></div>
+    <p class="lede">The full set, posted on <strong>Simpin&rsquo;s account</strong> — strongest first, true to Greene&rsquo;s numbering.</p>
+    <div class="run">
+      <div class="run-top">
+        <span class="big">0<small> / 48 posted</small></span>
+        <span class="meta">48 to go</span>
+      </div>
+      <div class="bar" role="img" aria-label="Progress: 0 of 48 episodes posted"><i></i></div>
+      <div class="bar-labels"><span>0 posted</span><span>48 to go</span></div>
+      <p>At <strong>three a week</strong>, the full run takes about <strong>16 weeks</strong>.</p>
+    </div>
+  </section>
+
+  <section id="queue">
+    <div class="sec-head"><span class="sec-num">05</span><h2>First-12 Queue</h2></div>
+    <p class="lede">The opening dozen, in posting order — strongest first.</p>
+
+    <div class="queue">
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>1</b></div>
+        <div>
+          <div class="law-no">Law #4</div>
+          <h3>Say less than necessary</h3>
+          <p>Loud room, Simpin says one line, whole chat stops.</p>
+          <blockquote>&ldquo;Man... where muh baby powder at?&rdquo;</blockquote>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>2</b></div>
+        <div>
+          <div class="law-no">Law #16</div>
+          <h3>Raise your value through scarcity</h3>
+          <p>Simpin leaves the box early. Chat begs him back.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>3</b></div>
+        <div>
+          <div class="law-no">Law #6</div>
+          <h3>Seek attention, stand out</h3>
+          <p>Panda walks in mid-argument; now it&rsquo;s his room.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>4</b></div>
+        <div>
+          <div class="law-no">Law #9</div>
+          <h3>Win through actions, never argument</h3>
+          <p>Troll argues; Simpin just compliments and wins the room.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>5</b></div>
+        <div>
+          <div class="law-no">Law #12</div>
+          <h3>Selective honesty and generosity to disarm</h3>
+          <p>One honest compliment, host melts.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>6</b></div>
+        <div>
+          <div class="law-no">Law #21</div>
+          <h3>Play a sucker to catch a sucker</h3>
+          <p>Simpin plays dumb; the troll exposes himself.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>7</b></div>
+        <div>
+          <div class="law-no">Law #5</div>
+          <h3>Guard your reputation</h3>
+          <p>A rumor spreads; Simpin&rsquo;s receipts end it.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>8</b></div>
+        <div>
+          <div class="law-no">Law #44</div>
+          <h3>Disarm with the mirror effect</h3>
+          <p>Mirrors the host&rsquo;s energy exactly; host loves him.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>9</b></div>
+        <div>
+          <div class="law-no">Law #36</div>
+          <h3>Ignore things you cannot have</h3>
+          <p>Left on read, shrugs — fan club president energy.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>10</b></div>
+        <div>
+          <div class="law-no">Law #3</div>
+          <h3>Conceal your intentions</h3>
+          <p>Nobody knows who he&rsquo;s simpin&rsquo; for until the rose comes out.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>11</b></div>
+        <div>
+          <div class="law-no">Law #35</div>
+          <h3>Master the art of timing</h3>
+          <p>Waits through the whole live, drops the line at the perfect second.</p>
+        </div>
+      </article>
+
+      <article class="ep">
+        <div class="ep-no"><small>Ep</small><b>12</b></div>
+        <div>
+          <div class="law-no">Law #48</div>
+          <h3>Assume formlessness</h3>
+          <p>Shapeshifts through every room type. Same panda.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span class="f-title">Simpin Plays the 48</span> · prototype board · next step: GitHub Pages, then build out all 48.
+  </footer>
+
+</div>
+</body>
+</html>
